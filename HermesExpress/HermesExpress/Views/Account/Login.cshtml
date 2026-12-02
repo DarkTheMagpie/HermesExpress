@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Вход";
+}
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-logo">
+            <span class="auth-logo-symbol">☼ 🪽</span>
+            <div class="auth-logo-name">HERMES EXPRESS</div>
+            <div class="auth-logo-subtitle">Food delivery service</div>
+        </div>
+
+        <div class="auth-decoration">
+            ❀ ─── ❧ ─── ❀
+        </div>
+
+        <h2>С возвращением!</h2>
+
+        <p class="auth-subtitle">
+            Рады снова видеть тебя!
+            Твои любимые блюда уже ждут.
+        </p>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            <div class="mb-3">
+                <label class="form-label">
+                    Электронная почта
+                </label>
+
+                <input type="email"
+                       name="email"
+                       class="form-control"
+                       placeholder="example@mail.com"
+                       required />
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    Пароль
+                </label>
+
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       placeholder="Твой пароль"
+                       required />
+            </div>
+
+            <button type="submit" class="auth-button">
+                🪽 Войти в аккаунт
+            </button>
+
+        </form>
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="auth-message">
+                @ViewBag.Message
+            </div>
+        }
+
+        <div class="auth-link">
+            Ещё нет аккаунта?
+
+            <a asp-controller="Account"
+               asp-action="Register">
+                Зарегистрироваться
+            </a>
+        </div>
+
+        <div class="auth-decoration">
+            ❧ ✿ ❧
+        </div>
+
+    </div>
+
+</div>

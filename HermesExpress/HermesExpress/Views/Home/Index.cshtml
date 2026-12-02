@@ -1,0 +1,276 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="home-page">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+
+            <span class="hero-label">
+                ✿ YOUR LITTLE FOOD PARADISE ✿
+            </span>
+
+            <h1>
+                Вкусные моменты,<br />
+                доставленные <span>с любовью.</span>
+            </h1>
+
+            <p>
+                От уютных ресторанчиков до любимых десертов.
+                HermesExpress доставит маленькое счастье прямо к твоей двери.
+            </p>
+
+            <div class="hero-buttons">
+                <a asp-controller="Restaurant"
+                   asp-action="Index"
+                   class="hero-button">
+                    Найти ресторан →
+                </a>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="hero-secondary-button">
+                    Смотреть меню
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>❧</span> Made with love & a little magic
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-circle">
+                <span class="hero-fruit">🍊</span>
+                <span class="hero-leaf leaf-one">🌿</span>
+                <span class="hero-leaf leaf-two">🍃</span>
+                <span class="hero-flower">✿</span>
+            </div>
+
+            <div class="hero-sticker">
+                <span>🪽</span>
+                <small>FAST & FRESH</small>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CATEGORIES -->
+    <section class="home-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">A LITTLE SOMETHING</span>
+                <h2>Что сегодня хочется?</h2>
+                <p>Выбирай настроение, а мы найдём вкусное.</p>
+            </div>
+
+            <span class="section-flower">✿</span>
+        </div>
+
+        <div class="category-grid">
+
+            <a asp-controller="Product" asp-action="Index"
+               class="category-card">
+                <span class="category-icon">🍔</span>
+                <h3>Бургеры</h3>
+                <span>Сочные и сытные</span>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index"
+               class="category-card">
+                <span class="category-icon">🍕</span>
+                <h3>Пицца</h3>
+                <span>Для хорошей компании</span>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index"
+               class="category-card">
+                <span class="category-icon">🍣</span>
+                <h3>Суши</h3>
+                <span>Немного востока</span>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index"
+               class="category-card">
+                <span class="category-icon">🥗</span>
+                <h3>Салаты</h3>
+                <span>Свежесть в тарелке</span>
+            </a>
+
+            <a asp-controller="Product" asp-action="Index"
+               class="category-card">
+                <span class="category-icon">🍰</span>
+                <h3>Десерты</h3>
+                <span>Сладкая радость</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- RESTAURANTS -->
+    <section class="restaurants-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">OUR FAVOURITES</span>
+                <h2>Места, которые мы любим</h2>
+                <p>Небольшая подборка вкусных заведений.</p>
+            </div>
+
+            <a asp-controller="Restaurant"
+               asp-action="Index"
+               class="section-link">
+                Все рестораны →
+            </a>
+        </div>
+
+        <div class="restaurant-grid">
+
+            <div class="restaurant-card">
+                <div class="restaurant-image burger-image">
+                    <span>🍔</span>
+                    <span class="restaurant-tag">POPULAR</span>
+                </div>
+                <div class="restaurant-info">
+                    <h3>Burger House</h3>
+                    <p>Бургеры и картофель фри</p>
+                    <div class="restaurant-meta">
+                        <span>★ 4.8</span>
+                        <span>Американская кухня</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <div class="restaurant-image pizza-image">
+                    <span>🍕</span>
+                    <span class="restaurant-tag">FAVOURITE</span>
+                </div>
+                <div class="restaurant-info">
+                    <h3>Pizza Time</h3>
+                    <p>Пицца и итальянская кухня</p>
+                    <div class="restaurant-meta">
+                        <span>★ 4.6</span>
+                        <span>Итальянская кухня</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="restaurant-card">
+                <div class="restaurant-image sushi-image">
+                    <span>🍣</span>
+                </div>
+                <div class="restaurant-info">
+                    <h3>Sushi World</h3>
+                    <p>Роллы и японская кухня</p>
+                    <div class="restaurant-meta">
+                        <span>★ 4.9</span>
+                        <span>Японская кухня</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMO BANNER -->
+    <section class="promo-section">
+
+        <div class="promo-decoration">❧</div>
+
+        <div class="promo-content">
+            <span class="section-label">A MESSAGE FROM HERMES</span>
+
+            <h2>
+                Маленькие радости<br />
+                делают день ярче.
+            </h2>
+
+            <p>
+                Хорошая еда, немного заботы и быстрая доставка.
+                Всё остальное — уже магия.
+            </p>
+
+            <a asp-controller="Restaurant"
+               asp-action="Index"
+               class="promo-button">
+                Выбрать что-нибудь вкусное
+            </a>
+        </div>
+
+        <div class="promo-fruit">
+            🍊
+            <span>✿</span>
+            <span>🌿</span>
+        </div>
+
+    </section>
+
+
+    <!-- ADVANTAGES -->
+    <section class="advantages-section">
+
+        <div class="section-heading centered-heading">
+            <div>
+                <span class="section-label">WHY HERMES?</span>
+                <h2>Почему выбирают нас?</h2>
+            </div>
+        </div>
+
+        <div class="advantages-grid">
+
+            <div class="advantage-card">
+                <span>🪽</span>
+                <h3>Быстрая доставка</h3>
+                <p>Доставляем любимые блюда прямо к твоей двери.</p>
+            </div>
+
+            <div class="advantage-card">
+                <span>🌿</span>
+                <h3>Свежие продукты</h3>
+                <p>Вкус начинается с хороших ингредиентов.</p>
+            </div>
+
+            <div class="advantage-card">
+                <span>🍊</span>
+                <h3>Большой выбор</h3>
+                <p>От полноценного обеда до маленького десерта.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+
+        <div class="footer-brand">
+            <span>☼ 🪽</span>
+            HERMES EXPRESS
+        </div>
+
+        <p>Made with love, leaves and a little magic.</p>
+
+        <div class="footer-links">
+            <a asp-controller="Home" asp-action="Index">Главная</a>
+            <a asp-controller="Restaurant" asp-action="Index">Рестораны</a>
+            <a asp-controller="Product" asp-action="Index">Меню</a>
+            <a asp-controller="Account" asp-action="Login">Войти</a>
+        </div>
+
+        <div class="footer-copy">
+            © 2026 HermesExpress. All rights reserved.
+        </div>
+
+    </footer>
+
+</div>
