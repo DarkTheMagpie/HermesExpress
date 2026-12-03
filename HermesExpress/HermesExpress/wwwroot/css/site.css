@@ -1520,3 +1520,218 @@ body {
         padding: 20px;
     }
 }
+
+/* =========================
+   HERMES PAY
+   ========================= */
+
+.hx-payment-options {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.hx-payment-option {
+    display: flex !important;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background: #FCFAF2;
+    border: 1px solid #D9D2BD;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .hx-payment-option:hover {
+        background: #E7E8D5;
+    }
+
+    .hx-payment-option:has(input:checked) {
+        background: #E7E8D5;
+        border-color: #84964B;
+    }
+
+    .hx-payment-option input[type="radio"] {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        accent-color: #355C2D;
+    }
+
+.hx-payment-icon {
+    font-size: 30px;
+}
+
+.hx-payment-option small {
+    display: block;
+    color: #756F5D;
+    font-weight: normal;
+    margin-top: 5px;
+}
+
+.hx-bank-card {
+    max-width: 420px;
+    margin: 25px auto;
+    padding: 28px;
+    border-radius: 22px;
+    background: linear-gradient( 135deg, #355C2D, #84964B );
+    color: #F8F3E8;
+    box-shadow: 0 12px 25px #355C2D25;
+}
+
+.hx-bank-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 2px;
+}
+
+.hx-card-chip {
+    width: 45px;
+    height: 34px;
+    background: linear-gradient( 135deg, #F5DDA2, #C39B50 );
+    border-radius: 7px;
+    margin-top: 25px;
+}
+
+.hx-card-number {
+    font-size: 24px;
+    letter-spacing: 4px;
+    margin: 25px 0;
+}
+
+.hx-payment-notice {
+    color: #756F5D;
+    font-size: 14px;
+    text-align: center;
+}
+
+.hx-payment-details {
+    background: #E7E8D5;
+    color: #355C2D;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+    .hx-payment-details p {
+        margin: 0 0 5px;
+    }
+
+/* =========================
+   HERMES PASSWORD RECOVERY
+   ========================= */
+
+.hermes-recovery {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: #F4F1E5;
+    font-family: Georgia, serif;
+}
+
+.hermes-recovery-card {
+    width: 100%;
+    max-width: 570px;
+    padding: 45px;
+    background: #FCFAF2;
+    border: 1px solid #D9D2BD;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 40px #355C2D10;
+}
+
+.hermes-recovery-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.hermes-recovery-label {
+    color: #84964B;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hermes-recovery-card h1 {
+    color: #355C2D;
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.hermes-recovery-card p {
+    color: #756F5D;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hermes-recovery-card form {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.hermes-recovery-card label {
+    display: block;
+    color: #355C2D;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.hermes-recovery-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 17px;
+    background: #FFFFFF;
+    border: 1px solid #D9D2BD;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+}
+
+    .hermes-recovery-card input:focus {
+        border-color: #84964B;
+        box-shadow: 0 0 0 3px #84964B20;
+    }
+
+.hermes-recovery-card button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 17px;
+    background: #F45A0B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .hermes-recovery-card button:hover {
+        background: #D94D08;
+        transform: translateY(-2px);
+    }
+
+.hermes-recovery-back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #355C2D;
+    text-decoration: none;
+}
+
+    .hermes-recovery-back:hover {
+        text-decoration: underline;
+    }
+
+.hermes-recovery-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #E7E8D5;
+    color: #84964B;
+    font-size: 13px;
+}

@@ -1,4 +1,5 @@
-﻿@model HermesExpress.ViewModels.CheckoutViewModel
+﻿@using HermesExpress.Enums
+@model HermesExpress.ViewModels.CheckoutViewModel
 
 @{
     ViewData["Title"] = "Оформление заказа";
@@ -28,7 +29,74 @@
 
             <h3>Способ оплаты</h3>
 
-            <p>💵 Наличными при получении</p>
+            <div class="hx-payment-options">
+
+                <label class="hx-payment-option">
+
+                    <input type="radio"
+                           asp-for="PaymentMethod"
+                           value="@PaymentMethod.Cash"
+                           id="paymentCash" />
+
+                    <span class="hx-payment-icon">💵</span>
+
+                    <span>
+                        <strong>Наличными</strong>
+                        <small>Оплата при получении</small>
+                    </span>
+
+                </label>
+
+                <label class="hx-payment-option">
+
+                    <input type="radio"
+                           asp-for="PaymentMethod"
+                           value="@PaymentMethod.Card"
+                           id="paymentCard" />
+
+                    <span class="hx-payment-icon">💳</span>
+
+                    <span>
+                        <strong>Банковской картой</strong>
+                        <small>Демонстрационная онлайн-оплата</small>
+                    </span>
+
+                </label>
+
+            </div>
+
+            <span asp-validation-for="PaymentMethod"
+                  class="text-danger"></span>
+
+            <div id="cardPayment" hidden>
+
+                <div class="hx-bank-card">
+
+                    <div class="hx-bank-card-top">
+                        <strong>HERMES PAY</strong>
+                        <span>🪽</span>
+                    </div>
+
+                    <div class="hx-card-chip"></div>
+
+                    <div class="hx-card-number">
+                        •••• •••• •••• 4242
+                    </div>
+
+                    <div class="hx-bank-card-top">
+                        <span>HERMES CUSTOMER</span>
+                        <span>DEMO</span>
+                    </div>
+
+                </div>
+
+                <p class="hx-payment-notice">
+                    Это демонстрационная оплата.
+                    Реальные деньги не списываются.
+                    Вводить реквизиты карты не требуется.
+                </p>
+
+            </div>
 
             <hr />
 
@@ -36,7 +104,9 @@
                 Итого: @(((decimal)ViewBag.Total).ToString("N0")) ₸
             </h2>
 
-            <button class="hx-button" type="submit">
+            <button class="hx-button"
+                    id="checkoutButton"
+                    type="submit">
                 🪽 Подтвердить заказ
             </button>
 
@@ -53,5 +123,37 @@
 </section>
 
 @section Scripts {
+
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const cardRadio =
+            document.getElementById("paymentCard");
+
+        const cashRadio =
+            document.getElementById("paymentCash");
+
+        const cardPayment =
+            document.getElementById("cardPayment");
+
+        const checkoutButton =
+            document.getElementById("checkoutButton");
+
+        function updatePayment() {
+
+            cardPayment.hidden = !cardRadio.checked;
+
+            checkoutButton.textContent = cardRadio.checked
+                ? "💳 Оплатить и оформить заказ"
+                : "🪽 Подтвердить заказ";
+        }
+
+        cardRadio.addEventListener("change", updatePayment);
+
+        cashRadio.addEventListener("change", updatePayment);
+
+        updatePayment();
+
+    </script>
 }

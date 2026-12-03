@@ -1,5 +1,6 @@
 ﻿
 using System.ComponentModel.DataAnnotations;
+using HermesExpress.Enums;
 
 namespace HermesExpress.ViewModels
 {
@@ -38,5 +39,11 @@ namespace HermesExpress.ViewModels
         [StringLength(300, MinimumLength = 5)]
         [Display(Name = "Адрес доставки")]
         public string DeliveryAddress { get; set; } = "";
+
+        [Required]
+        [EnumDataType(typeof(PaymentMethod))]
+        [Display(Name = "Способ оплаты")]
+        public PaymentMethod PaymentMethod { get; set; }
+            = PaymentMethod.Cash;
     }
 }

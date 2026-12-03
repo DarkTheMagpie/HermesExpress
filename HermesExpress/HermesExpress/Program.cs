@@ -76,7 +76,7 @@ builder.Services.AddScoped<DeliveryPriceService>();
 // Паттерн Singleton
 
 builder.Services.AddSingleton<OrderStatusService>();
-
+builder.Services.AddScoped<EmailService>();
 var app = builder.Build();
 
 // Обработка ошибок

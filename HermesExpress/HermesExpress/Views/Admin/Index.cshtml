@@ -1,9 +1,14 @@
 ﻿@using HermesExpress.Enums
+@using HermesExpress.Models
 @model List<HermesExpress.Models.Order>
 @inject HermesExpress.Services.OrderStatusService StatusService
 
 @{
     ViewData["Title"] = "Панель администратора";
+
+    var payments = ViewBag.Payments
+        as Dictionary<int, Payment>
+        ?? new Dictionary<int, Payment>();
 }
 
 <section class="hx-catalog">
@@ -36,10 +41,11 @@
         </div>
 
         <div>
-            <span>Выручка</span>
+            <span>Получено оплат (демо)</span>
             <h2>
-                @Model.Where(o => o.Status == OrderStatus.Delivered)
-                .Sum(o => o.TotalPrice).ToString("N0") ₸
+                @(payments.Values
+                    .Where(p => p.Status == PaymentStatus.Paid)
+                    .Sum(p => p.Amount).ToString("N0")) ₸
             </h2>
         </div>
 
@@ -56,6 +62,8 @@
 
         @foreach (var order in Model)
         {
+            payments.TryGetValue(order.Id, out var payment);
+
             <article class="hx-order-card">
 
                 <h2>Заказ №@order.Id</h2>
@@ -65,8 +73,7 @@
                 <p>📍 @order.DeliveryAddress</p>
 
                 <p>
-                    @order.OrderDate.ToLocalTime()
-                    .ToString("dd.MM.yyyy HH:mm")
+                    @(order.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm"))
                 </p>
 
                 <h3>@order.TotalPrice.ToString("N0") ₸</h3>
@@ -74,6 +81,35 @@
                 <div class="hx-order-status">
                     @StatusService.GetStatusName(order.Status)
                 </div>
+
+                @if (payment != null)
+                {
+                    var methodName = payment.Method switch
+                    {
+                        PaymentMethod.Cash => "💵 Наличными",
+                        PaymentMethod.Card => "💳 Банковской картой (демо)",
+                        PaymentMethod.Online => "Онлайн",
+                        _ => "Неизвестно"
+                    };
+
+                    var paymentName = payment.Status switch
+                    {
+                        PaymentStatus.Pending => "Ожидает оплаты",
+                        PaymentStatus.Paid => "Оплачено",
+                        PaymentStatus.Failed => "Ошибка оплаты",
+                        PaymentStatus.Refunded => "Возврат средств",
+                        PaymentStatus.Cancelled => "Отменено",
+                        _ => "Неизвестно"
+                    };
+
+                    <div class="hx-payment-details">
+
+                        <p>@methodName</p>
+
+                        <strong>@paymentName</strong>
+
+                    </div>
+                }
 
                 <div class="hx-admin-actions">
 

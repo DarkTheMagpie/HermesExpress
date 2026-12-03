@@ -22,8 +22,15 @@ namespace HermesExpress.Services
 
         public async Task<int?> CreateOrderAsync(
             int userId,
-            string address)
+            string address,
+            PaymentMethod paymentMethod)
         {
+            if (paymentMethod != PaymentMethod.Cash &&
+                paymentMethod != PaymentMethod.Card)
+            {
+                return null;
+            }
+
             await using var transaction =
                 await _context.Database.BeginTransactionAsync(
                     System.Data.IsolationLevel.Serializable);
@@ -54,7 +61,8 @@ namespace HermesExpress.Services
             decimal subtotal = cart.CartItems.Sum(i =>
                 i.Product.Price * i.Quantity);
 
-            decimal delivery = _deliveryPrice.Calculate(subtotal);
+            decimal delivery =
+                _deliveryPrice.Calculate(subtotal);
 
             var order = new Order
             {
@@ -80,12 +88,24 @@ namespace HermesExpress.Services
                 });
             }
 
+            // Имитация оплаты банковской картой
+
+            bool isCardPayment =
+                paymentMethod == PaymentMethod.Card;
+
             _context.Payments.Add(new Payment
             {
                 OrderId = order.Id,
                 Amount = order.TotalPrice,
-                Method = PaymentMethod.Cash,
-                Status = PaymentStatus.Pending
+                Method = paymentMethod,
+
+                Status = isCardPayment
+                    ? PaymentStatus.Paid
+                    : PaymentStatus.Pending,
+
+                PaidAt = isCardPayment
+                    ? DateTime.UtcNow
+                    : null
             });
 
             _context.Deliveries.Add(new Delivery

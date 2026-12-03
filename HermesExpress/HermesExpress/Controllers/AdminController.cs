@@ -13,9 +13,7 @@ namespace HermesExpress.Controllers
     public class AdminController : Controller
     {
         private readonly OrderRepository _repository;
-
         private readonly OrderStatusService _statusService;
-
         private readonly ApplicationDbContext _context;
 
         public AdminController(
@@ -32,6 +30,10 @@ namespace HermesExpress.Controllers
         public async Task<IActionResult> Index()
         {
             var orders = await _repository.GetAllAsync();
+
+            ViewBag.Payments = await _context.Payments
+                .AsNoTracking()
+                .ToDictionaryAsync(p => p.OrderId);
 
             return View(orders);
         }
@@ -80,7 +82,9 @@ namespace HermesExpress.Controllers
                     delivery.DeliveredAt = DateTime.UtcNow;
                 }
 
-                if (payment != null)
+                if (payment != null &&
+                    payment.Method == PaymentMethod.Cash &&
+                    payment.Status == PaymentStatus.Pending)
                 {
                     payment.Status = PaymentStatus.Paid;
                     payment.PaidAt = DateTime.UtcNow;
@@ -96,7 +100,10 @@ namespace HermesExpress.Controllers
 
                 if (payment != null)
                 {
-                    payment.Status = PaymentStatus.Cancelled;
+                    payment.Status =
+                        payment.Status == PaymentStatus.Paid
+                        ? PaymentStatus.Refunded
+                        : PaymentStatus.Cancelled;
                 }
             }
 

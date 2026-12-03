@@ -1,5 +1,6 @@
 ﻿
 using System.Security.Claims;
+using HermesExpress.Enums;
 using HermesExpress.Repositories;
 using HermesExpress.Services;
 using HermesExpress.ViewModels;
@@ -66,6 +67,14 @@ namespace HermesExpress.Controllers
 
             ViewBag.Total = cart.Total;
 
+            if (model.PaymentMethod != PaymentMethod.Cash &&
+                model.PaymentMethod != PaymentMethod.Card)
+            {
+                ModelState.AddModelError(
+                    nameof(model.PaymentMethod),
+                    "Выберите способ оплаты.");
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(model);
@@ -77,7 +86,8 @@ namespace HermesExpress.Controllers
             {
                 orderId = await _checkoutService.CreateOrderAsync(
                     GetUserId(),
-                    model.DeliveryAddress.Trim());
+                    model.DeliveryAddress.Trim(),
+                    model.PaymentMethod);
             }
             catch (Exception ex) when (
                 ex is Microsoft.EntityFrameworkCore.DbUpdateException ||
@@ -98,7 +108,9 @@ namespace HermesExpress.Controllers
             }
 
             TempData["OrderMessage"] =
-                $"Заказ №{orderId} успешно оформлен!";
+                model.PaymentMethod == PaymentMethod.Card
+                ? $"Заказ №{orderId} оформлен! Тестовая оплата прошла успешно."
+                : $"Заказ №{orderId} успешно оформлен!";
 
             return RedirectToAction(nameof(Index));
         }

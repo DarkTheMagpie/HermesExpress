@@ -43,8 +43,7 @@
                 <h2>Заказ №@order.Id</h2>
 
                 <p>
-                    @order.OrderDate.ToLocalTime()
-                        .ToString("dd.MM.yyyy HH:mm")
+                        @(order.OrderDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm"))
                 </p>
 
                 <p>📍 @order.DeliveryAddress</p>
