@@ -1,118 +1,75 @@
-﻿@{
+﻿@model HermesExpress.ViewModels.RegisterViewModel
+
+@{
     ViewData["Title"] = "Регистрация";
 }
 
-<div class="auth-page">
+<section class="hermes-auth">
+    <div class="hermes-auth-card">
 
-    <div class="auth-container">
+        <div class="hermes-auth-symbol">🍊</div>
 
-        <div class="auth-logo">
-            <span class="auth-logo-symbol">☼ 🪽</span>
-            <div class="auth-logo-name">HERMES EXPRESS</div>
-            <div class="auth-logo-subtitle">Food delivery service</div>
-        </div>
+        <h1>Присоединяйтесь к нам!</h1>
 
-        <div class="auth-decoration">
-            ❀ ─── ❧ ─── ❀
-        </div>
-
-        <h2>Добро пожаловать!</h2>
-
-        <p class="auth-subtitle">
-            Создай аккаунт и отправляйся
-            навстречу вкусным приключениям!
+        <p class="hermes-auth-subtitle">
+            Начните своё путешествие с HermesExpress.
         </p>
 
         <form asp-controller="Account"
               asp-action="Register"
               method="post">
 
-            <div class="mb-3">
-                <label class="form-label">Имя</label>
+            <div asp-validation-summary="ModelOnly"
+                 class="hermes-validation"></div>
 
-                <input type="text"
-                       name="firstName"
-                       class="form-control"
-                       placeholder="Твоё имя"
-                       required />
-            </div>
+            <label asp-for="FirstName"></label>
+            <input asp-for="FirstName" placeholder="Имя" />
+            <span asp-validation-for="FirstName"
+                  class="hermes-validation"></span>
 
-            <div class="mb-3">
-                <label class="form-label">Фамилия</label>
+            <label asp-for="LastName"></label>
+            <input asp-for="LastName" placeholder="Фамилия" />
+            <span asp-validation-for="LastName"
+                  class="hermes-validation"></span>
 
-                <input type="text"
-                       name="lastName"
-                       class="form-control"
-                       placeholder="Твоя фамилия"
-                       required />
-            </div>
+            <label asp-for="Email"></label>
+            <input asp-for="Email"
+                   type="email"
+                   placeholder="example@mail.com" />
+            <span asp-validation-for="Email"
+                  class="hermes-validation"></span>
 
-            <div class="mb-3">
-                <label class="form-label">Электронная почта</label>
+            <label asp-for="PhoneNumber"></label>
+            <input asp-for="PhoneNumber"
+                   type="tel"
+                   placeholder="+7 (___) ___-__-__" />
+            <span asp-validation-for="PhoneNumber"
+                  class="hermes-validation"></span>
 
-                <input type="email"
-                       name="email"
-                       class="form-control"
-                       placeholder="example@mail.com"
-                       required />
-            </div>
+            <label asp-for="Password"></label>
+            <input asp-for="Password"
+                   autocomplete="new-password"
+                   placeholder="Минимум 8 символов" />
+            <span asp-validation-for="Password"
+                  class="hermes-validation"></span>
 
-            <div class="mb-3">
-                <label class="form-label">Номер телефона</label>
+            <label asp-for="ConfirmPassword"></label>
+            <input asp-for="ConfirmPassword"
+                   autocomplete="new-password"
+                   placeholder="Повторите пароль" />
+            <span asp-validation-for="ConfirmPassword"
+                  class="hermes-validation"></span>
 
-                <input type="tel"
-                       name="phoneNumber"
-                       class="form-control"
-                       placeholder="+7 (___) ___-__-__"
-                       required />
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label">Пароль</label>
-
-                <input type="password"
-                       name="password"
-                       class="form-control"
-                       placeholder="Придумай пароль"
-                       required />
-            </div>
-
-            <div class="mb-4">
-                <label class="form-label">Повтори пароль</label>
-
-                <input type="password"
-                       name="confirmPassword"
-                       class="form-control"
-                       placeholder="Повтори пароль"
-                       required />
-            </div>
-
-            <button type="submit" class="auth-button">
-                ✿ Создать аккаунт
+            <button type="submit" class="hermes-auth-button">
+                Создать аккаунт
             </button>
 
         </form>
 
-        @if (ViewBag.Message != null)
-        {
-            <div class="auth-message">
-                @ViewBag.Message
-            </div>
-        }
-
-        <div class="auth-link">
+        <p>
             Уже есть аккаунт?
-
-            <a asp-controller="Account"
-               asp-action="Login">
-                Войти
-            </a>
-        </div>
-
-        <div class="auth-decoration">
-            ❧ ✿ ❧
-        </div>
+            <a asp-action="Login">Войти</a>
+        </p>
 
     </div>
-
-</div>
+</section>

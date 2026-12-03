@@ -1,0 +1,82 @@
+﻿@model List<HermesExpress.Models.Restaurant>
+
+@{
+    ViewData["Title"] = "Рестораны";
+}
+
+<section class="hx-catalog">
+
+    <div class="hx-heading">
+        <span class="hx-eyebrow">OUR FAVOURITES</span>
+
+        <h1>Места, которые мы любим</h1>
+
+        <p>Найди своё любимое заведение вместе с Гермесом.</p>
+
+        <a class="hx-button"
+           asp-controller="Restaurant"
+           asp-action="RandomRestaurant">
+            🍊 Довериться Гермесу
+        </a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p>Пока нет доступных ресторанов.</p>
+    }
+
+    <div class="hx-grid">
+
+        @foreach (var restaurant in Model)
+        {
+            var emoji = restaurant.Name switch
+            {
+                "Burger House" => "🍔",
+                "Pizza Time" => "🍕",
+                "Sushi World" => "🍣",
+                "Green Garden" => "🥗",
+                "Sweet Olympus" => "🍰",
+                _ => "🍊"
+            };
+
+            var color = restaurant.Name switch
+            {
+                "Burger House" => "#C4A16A",
+                "Pizza Time" => "#C98045",
+                "Sushi World" => "#84964B",
+                "Green Garden" => "#AAB77D",
+                "Sweet Olympus" => "#E6B38C",
+                _ => "#D99C50"
+            };
+
+            <a class="hx-card"
+               asp-controller="Restaurant"
+               asp-action="Details"
+               asp-route-id="@restaurant.Id">
+
+                <div class="hx-card-picture"
+                     style="background-color: @color;">
+                    @emoji
+                </div>
+
+                <div class="hx-card-content">
+
+                    <h2>@restaurant.Name</h2>
+
+                    <p>@restaurant.Description</p>
+
+                    <p>📍 @restaurant.Address</p>
+
+                    <div class="hx-card-bottom">
+                        <strong>★ @restaurant.Rating</strong>
+                        <span>Открыть меню →</span>
+                    </div>
+
+                </div>
+
+            </a>
+        }
+
+    </div>
+
+</section>

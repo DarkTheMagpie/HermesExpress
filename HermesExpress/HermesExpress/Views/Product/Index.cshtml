@@ -1,0 +1,190 @@
+﻿@model HermesExpress.ViewModels.CatalogViewModel
+
+@{
+    ViewData["Title"] = "Меню";
+}
+
+<section class="hx-catalog">
+
+    <div class="hx-heading">
+        <span class="hx-eyebrow">A LITTLE SOMETHING</span>
+        <h1>@Model.Title</h1>
+        <p>Маленькие радости с доставкой на дом.</p>
+
+        <a asp-controller="Cart"
+           asp-action="Index"
+           class="hx-button">
+            🛒 Моя корзина
+        </a>
+    </div>
+
+    @if (TempData["CartMessage"] != null)
+    {
+        <div class="hx-lucky-message">
+            @TempData["CartMessage"]
+        </div>
+    }
+
+    @if (TempData["LuckyMessage"] != null)
+    {
+        <div class="hx-lucky-message">
+            🪽 @TempData["LuckyMessage"]
+
+            <a asp-controller="Restaurant"
+               asp-action="RandomRestaurant">
+                Попробовать ещё раз →
+            </a>
+        </div>
+    }
+
+    <form method="get"
+          asp-controller="Product"
+          asp-action="Index"
+          class="hx-filters">
+
+        <div>
+            <label>Категория</label>
+
+            <select name="categoryId">
+                <option value="">Все категории</option>
+
+                @foreach (var category in Model.Categories)
+                {
+                    <option value="@category.Id"
+                            selected="@(Model.CategoryId == category.Id)">
+                        @category.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <div>
+            <label>Ресторан</label>
+
+            <select name="restaurantId">
+                <option value="">Все рестораны</option>
+
+                @foreach (var restaurant in Model.Restaurants)
+                {
+                    <option value="@restaurant.Id"
+                            selected="@(Model.RestaurantId == restaurant.Id)">
+                        @restaurant.Name
+                    </option>
+                }
+            </select>
+        </div>
+
+        <button class="hx-button" type="submit">
+            Найти вкусное
+        </button>
+
+        <a asp-action="Index" class="hx-reset">
+            Сбросить
+        </a>
+
+    </form>
+
+    @if (Model.Products.Count == 0)
+    {
+        <div class="hx-empty">
+            <h2>Здесь пока пусто 🌿</h2>
+        </div>
+    }
+
+    <div class="hx-grid">
+
+        @foreach (var product in Model.Products)
+        {
+            var categoryName = Model.Categories
+                .FirstOrDefault(c =>
+                    c.Id == product.CategoryId)?.Name;
+
+            var restaurantName = Model.Restaurants
+                .FirstOrDefault(r =>
+                    r.Id == product.RestaurantId)?.Name;
+
+            var emoji = categoryName switch
+            {
+                "Бургеры" => "🍔",
+                "Пицца" => "🍕",
+                "Суши" => "🍣",
+                "Салаты" => "🥗",
+                "Десерты" => "🍰",
+                "Сэндвичи" => "🥪",
+                "Хот-доги" => "🌭",
+                "Закуски" => "🍟",
+                "Паста" => "🍝",
+                "Горячие блюда" => "🍲",
+                "Греческая кухня" => "🥙",
+                "Напитки" => "🥤",
+                _ => "🍊"
+            };
+
+            <article class="hx-card">
+
+                <div class="hx-card-picture hx-food-picture">
+                    @emoji
+                </div>
+
+                <div class="hx-card-content">
+
+                    <span class="hx-eyebrow">
+                        @categoryName
+                    </span>
+
+                    <h2>@product.Name</h2>
+
+                    <p>@product.Description</p>
+
+                    <a class="hx-restaurant-link"
+                       asp-controller="Product"
+                       asp-action="Index"
+                       asp-route-restaurantId="@product.RestaurantId">
+                        @restaurantName
+                    </a>
+
+                    <div class="hx-card-bottom">
+
+                        <strong>
+                            @product.Price.ToString("N0") ₸
+                        </strong>
+
+                        <span>В наличии 🌿</span>
+
+                    </div>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-controller="Cart"
+                              asp-action="Add"
+                              method="post"
+                              class="hx-add-form">
+
+                            <input type="hidden"
+                                   name="productId"
+                                   value="@product.Id" />
+
+                            <button type="submit"
+                                    class="hx-button">
+                                + В корзину
+                            </button>
+
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           class="hx-button hx-add-form">
+                            Войти для заказа
+                        </a>
+                    }
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+
+</section>

@@ -5,6 +5,7 @@
 <div class="home-page">
 
     <!-- HERO SECTION -->
+
     <section class="hero-section">
         <div class="hero-content">
 
@@ -23,6 +24,7 @@
             </p>
 
             <div class="hero-buttons">
+
                 <a asp-controller="Restaurant"
                    asp-action="Index"
                    class="hero-button">
@@ -34,6 +36,7 @@
                    class="hero-secondary-button">
                     Смотреть меню
                 </a>
+
             </div>
 
             <div class="hero-note">
@@ -43,6 +46,7 @@
         </div>
 
         <div class="hero-art">
+
             <div class="hero-circle">
                 <span class="hero-fruit">🍊</span>
                 <span class="hero-leaf leaf-one">🌿</span>
@@ -54,58 +58,96 @@
                 <span>🪽</span>
                 <small>FAST & FRESH</small>
             </div>
+
         </div>
     </section>
 
 
     <!-- CATEGORIES -->
+
     <section class="home-section">
 
         <div class="section-heading">
+
             <div>
-                <span class="section-label">A LITTLE SOMETHING</span>
+                <span class="section-label">
+                    A LITTLE SOMETHING
+                </span>
+
                 <h2>Что сегодня хочется?</h2>
+
                 <p>Выбирай настроение, а мы найдём вкусное.</p>
             </div>
 
             <span class="section-flower">✿</span>
+
         </div>
 
         <div class="category-grid">
 
-            <a asp-controller="Product" asp-action="Index"
-               class="category-card">
+            <!-- Бургеры -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-category="Бургеры"
+               class="category-card hx-clickable">
+
                 <span class="category-icon">🍔</span>
                 <h3>Бургеры</h3>
                 <span>Сочные и сытные</span>
+
             </a>
 
-            <a asp-controller="Product" asp-action="Index"
-               class="category-card">
+            <!-- Пицца -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-category="Пицца"
+               class="category-card hx-clickable">
+
                 <span class="category-icon">🍕</span>
                 <h3>Пицца</h3>
                 <span>Для хорошей компании</span>
+
             </a>
 
-            <a asp-controller="Product" asp-action="Index"
-               class="category-card">
+            <!-- Суши -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-category="Суши"
+               class="category-card hx-clickable">
+
                 <span class="category-icon">🍣</span>
                 <h3>Суши</h3>
                 <span>Немного востока</span>
+
             </a>
 
-            <a asp-controller="Product" asp-action="Index"
-               class="category-card">
+            <!-- Салаты -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-category="Салаты"
+               class="category-card hx-clickable">
+
                 <span class="category-icon">🥗</span>
                 <h3>Салаты</h3>
                 <span>Свежесть в тарелке</span>
+
             </a>
 
-            <a asp-controller="Product" asp-action="Index"
-               class="category-card">
+            <!-- Десерты -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-category="Десерты"
+               class="category-card hx-clickable">
+
                 <span class="category-icon">🍰</span>
                 <h3>Десерты</h3>
                 <span>Сладкая радость</span>
+
             </a>
 
         </div>
@@ -114,12 +156,18 @@
 
 
     <!-- RESTAURANTS -->
+
     <section class="restaurants-section">
 
         <div class="section-heading">
+
             <div>
-                <span class="section-label">OUR FAVOURITES</span>
+                <span class="section-label">
+                    OUR FAVOURITES
+                </span>
+
                 <h2>Места, которые мы любим</h2>
+
                 <p>Небольшая подборка вкусных заведений.</p>
             </div>
 
@@ -128,82 +176,125 @@
                class="section-link">
                 Все рестораны →
             </a>
+
         </div>
 
         <div class="restaurant-grid">
 
-            <div class="restaurant-card">
+            <!-- Burger House -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-restaurant="Burger House"
+               class="restaurant-card hx-clickable">
+
                 <div class="restaurant-image burger-image">
                     <span>🍔</span>
                     <span class="restaurant-tag">POPULAR</span>
                 </div>
+
                 <div class="restaurant-info">
+
                     <h3>Burger House</h3>
+
                     <p>Бургеры и картофель фри</p>
+
                     <div class="restaurant-meta">
                         <span>★ 4.8</span>
                         <span>Американская кухня</span>
                     </div>
-                </div>
-            </div>
 
-            <div class="restaurant-card">
+                </div>
+
+            </a>
+
+            <!-- Pizza Time -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-restaurant="Pizza Time"
+               class="restaurant-card hx-clickable">
+
                 <div class="restaurant-image pizza-image">
                     <span>🍕</span>
                     <span class="restaurant-tag">FAVOURITE</span>
                 </div>
+
                 <div class="restaurant-info">
+
                     <h3>Pizza Time</h3>
+
                     <p>Пицца и итальянская кухня</p>
+
                     <div class="restaurant-meta">
                         <span>★ 4.6</span>
                         <span>Итальянская кухня</span>
                     </div>
-                </div>
-            </div>
 
-            <div class="restaurant-card">
+                </div>
+
+            </a>
+
+            <!-- Sushi World -->
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               asp-route-restaurant="Sushi World"
+               class="restaurant-card hx-clickable">
+
                 <div class="restaurant-image sushi-image">
                     <span>🍣</span>
                 </div>
+
                 <div class="restaurant-info">
+
                     <h3>Sushi World</h3>
+
                     <p>Роллы и японская кухня</p>
+
                     <div class="restaurant-meta">
                         <span>★ 4.9</span>
                         <span>Японская кухня</span>
                     </div>
+
                 </div>
-            </div>
+
+            </a>
 
         </div>
 
     </section>
 
 
-    <!-- PROMO BANNER -->
+    <!-- RANDOM RESTAURANT -->
+
     <section class="promo-section">
 
         <div class="promo-decoration">❧</div>
 
         <div class="promo-content">
-            <span class="section-label">A MESSAGE FROM HERMES</span>
+
+            <span class="section-label">
+                A MESSAGE FROM HERMES
+            </span>
 
             <h2>
-                Маленькие радости<br />
-                делают день ярче.
+                Не знаешь, чего хочется?<br />
+                Гермес решит за тебя.
             </h2>
 
             <p>
-                Хорошая еда, немного заботы и быстрая доставка.
-                Всё остальное — уже магия.
+                Доверься судьбе и позволь Гермесу выбрать
+                случайный ресторан. Немного удачи,
+                немного магии и много вкусного!
             </p>
 
             <a asp-controller="Restaurant"
-               asp-action="Index"
+               asp-action="RandomRestaurant"
                class="promo-button">
-                Выбрать что-нибудь вкусное
+                🍊 Довериться Гермесу!
             </a>
+
         </div>
 
         <div class="promo-fruit">
@@ -216,13 +307,16 @@
 
 
     <!-- ADVANTAGES -->
+
     <section class="advantages-section">
 
         <div class="section-heading centered-heading">
+
             <div>
                 <span class="section-label">WHY HERMES?</span>
                 <h2>Почему выбирают нас?</h2>
             </div>
+
         </div>
 
         <div class="advantages-grid">
@@ -230,19 +324,25 @@
             <div class="advantage-card">
                 <span>🪽</span>
                 <h3>Быстрая доставка</h3>
-                <p>Доставляем любимые блюда прямо к твоей двери.</p>
+                <p>
+                    Доставляем любимые блюда прямо к твоей двери.
+                </p>
             </div>
 
             <div class="advantage-card">
                 <span>🌿</span>
                 <h3>Свежие продукты</h3>
-                <p>Вкус начинается с хороших ингредиентов.</p>
+                <p>
+                    Вкус начинается с хороших ингредиентов.
+                </p>
             </div>
 
             <div class="advantage-card">
                 <span>🍊</span>
                 <h3>Большой выбор</h3>
-                <p>От полноценного обеда до маленького десерта.</p>
+                <p>
+                    От полноценного обеда до маленького десерта.
+                </p>
             </div>
 
         </div>
@@ -251,6 +351,7 @@
 
 
     <!-- FOOTER -->
+
     <footer class="home-footer">
 
         <div class="footer-brand">
@@ -261,10 +362,27 @@
         <p>Made with love, leaves and a little magic.</p>
 
         <div class="footer-links">
-            <a asp-controller="Home" asp-action="Index">Главная</a>
-            <a asp-controller="Restaurant" asp-action="Index">Рестораны</a>
-            <a asp-controller="Product" asp-action="Index">Меню</a>
-            <a asp-controller="Account" asp-action="Login">Войти</a>
+
+            <a asp-controller="Home"
+               asp-action="Index">
+                Главная
+            </a>
+
+            <a asp-controller="Restaurant"
+               asp-action="Index">
+                Рестораны
+            </a>
+
+            <a asp-controller="Product"
+               asp-action="Index">
+                Меню
+            </a>
+
+            <a asp-controller="Account"
+               asp-action="Login">
+                Войти
+            </a>
+
         </div>
 
         <div class="footer-copy">

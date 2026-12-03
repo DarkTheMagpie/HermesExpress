@@ -1,161 +1,106 @@
 ﻿
-using Microsoft.AspNetCore.Mvc;
-using HermesExpress.Models;
-using HermesExpress.Enums;
-using HermesExpress.DTOs;
+using System.Security.Claims;
+using HermesExpress.Repositories;
 using HermesExpress.Services;
+using HermesExpress.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace HermesExpress.Controllers
 {
+    [Authorize]
     public class OrderController : Controller
     {
+        private readonly OrderRepository _repository;
 
-        private static List<Order> orders = new List<Order>
+        private readonly CartService _cartService;
+
+        private readonly CheckoutService _checkoutService;
+
+        public OrderController(
+            OrderRepository repository,
+            CartService cartService,
+            CheckoutService checkoutService)
         {
-            new Order
-            {
-                Id = 1,
-                UserId = 1,
-                OrderDate = DateTime.UtcNow.AddDays(-2),
-                TotalPrice = 3800,
-                DeliveryAddress = "Алматы, улица Абая, 10",
-                Status = OrderStatus.Delivered
-            },
-            new Order
-            {
-                Id = 2,
-                UserId = 2,
-                OrderDate = DateTime.UtcNow.AddHours(-3),
-                TotalPrice = 5700,
-                DeliveryAddress = "Алматы, улица Сатпаева, 25",
-                Status = OrderStatus.Preparing
-            },
-            new Order
-            {
-                Id = 3,
-                UserId = 1,
-                OrderDate = DateTime.UtcNow.AddMinutes(-30),
-                TotalPrice = 3500,
-                DeliveryAddress = "Алматы, улица Достык, 40",
-                Status = OrderStatus.Pending
-            }
-        };
-
-
-        private static List<OrderItem> orderItems = new List<OrderItem>
-        {
-            new OrderItem
-            {
-                Id = 1,
-                OrderId = 1,
-                ProductId = 1,
-                Quantity = 1,
-                Price = 1800
-            },
-            new OrderItem
-            {
-                Id = 2,
-                OrderId = 1,
-                ProductId = 3,
-                Quantity = 2,
-                Price = 1000
-            },
-            new OrderItem
-            {
-                Id = 3,
-                OrderId = 2,
-                ProductId = 5,
-                Quantity = 1,
-                Price = 3200
-            },
-            new OrderItem
-            {
-                Id = 4,
-                OrderId = 2,
-                ProductId = 6,
-                Quantity = 1,
-                Price = 2500
-            },
-            new OrderItem
-            {
-                Id = 5,
-                OrderId = 3,
-                ProductId = 7,
-                Quantity = 1,
-                Price = 3500
-            }
-        };
-
-
-        private readonly OrderService _orderService;
-
-        public OrderController()
-        {
-            _orderService = new OrderService();
+            _repository = repository;
+            _cartService = cartService;
+            _checkoutService = checkoutService;
         }
 
-        // GET: Order
-        public IActionResult Index()
+        private int GetUserId()
         {
+            return int.Parse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var orders = await _repository
+                .GetUserOrdersAsync(GetUserId());
+
             return View(orders);
         }
 
-        // GET: Order/Details/1
-        public IActionResult Details(int id)
+        [HttpGet]
+        public async Task<IActionResult> Checkout()
         {
-            var order = orders.FirstOrDefault(o => o.Id == id);
+            var cart = await _cartService.GetAsync(GetUserId());
 
-            if (order == null)
+            if (cart.Items.Count == 0)
             {
-                return NotFound();
+                return RedirectToAction("Index", "Cart");
             }
 
-            var items = orderItems
-                .Where(i => i.OrderId == id)
-                .ToList();
+            ViewBag.Total = cart.Total;
 
-            ViewBag.Items = items;
-
-            return View(order);
+            return View(new CheckoutViewModel());
         }
 
-        // POST: Order/Create
         [HttpPost]
-        public IActionResult Create(CreateOrderDto dto)
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Checkout(
+            CheckoutViewModel model)
         {
-            if (dto.Items == null || dto.Items.Count == 0 ||
-                string.IsNullOrWhiteSpace(dto.DeliveryAddress))
+            var cart = await _cartService.GetAsync(GetUserId());
+
+            ViewBag.Total = cart.Total;
+
+            if (!ModelState.IsValid)
             {
-                return BadRequest("Некорректные данные заказа.");
+                return View(model);
             }
 
-            var newOrderItems = dto.Items.Select(item => new OrderItem
-            {
-                ProductId = item.ProductId,
-                Quantity = item.Quantity,
-                Price = 0
-            }).ToList();
+            int? orderId;
 
-            var order = new Order
+            try
             {
-                Id = orders.Count + 1,
-                UserId = dto.UserId,
-                OrderDate = DateTime.UtcNow,
-                DeliveryAddress = dto.DeliveryAddress,
-                Status = OrderStatus.Pending,
-                TotalPrice = _orderService.CalculateTotalPrice(newOrderItems)
-            };
-
-            orders.Add(order);
-
-            foreach (var item in newOrderItems)
+                orderId = await _checkoutService.CreateOrderAsync(
+                    GetUserId(),
+                    model.DeliveryAddress.Trim());
+            }
+            catch (Exception ex) when (
+                ex is Microsoft.EntityFrameworkCore.DbUpdateException ||
+                ex is Npgsql.PostgresException)
             {
-                item.Id = orderItems.Count + 1;
-                item.OrderId = order.Id;
-                orderItems.Add(item);
+                ModelState.AddModelError("",
+                    "Не удалось сохранить заказ. Попробуйте ещё раз.");
+
+                return View(model);
             }
 
-            return RedirectToAction("Index");
+            if (orderId == null)
+            {
+                ModelState.AddModelError("",
+                    "Корзина пуста или некоторые блюда недоступны.");
+
+                return View(model);
+            }
+
+            TempData["OrderMessage"] =
+                $"Заказ №{orderId} успешно оформлен!";
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }

@@ -1,82 +1,62 @@
-﻿@{
+﻿@model HermesExpress.ViewModels.LoginViewModel
+
+@{
     ViewData["Title"] = "Вход";
 }
 
-<div class="auth-page">
+<section class="hermes-auth">
+    <div class="hermes-auth-card">
 
-    <div class="auth-container">
+        <div class="hermes-auth-symbol">🪽</div>
 
-        <div class="auth-logo">
-            <span class="auth-logo-symbol">☼ 🪽</span>
-            <div class="auth-logo-name">HERMES EXPRESS</div>
-            <div class="auth-logo-subtitle">Food delivery service</div>
-        </div>
-
-        <div class="auth-decoration">
-            ❀ ─── ❧ ─── ❀
-        </div>
-
-        <h2>С возвращением!</h2>
-
-        <p class="auth-subtitle">
-            Рады снова видеть тебя!
-            Твои любимые блюда уже ждут.
+        <h1>С возвращением!</h1>
+        <p class="hermes-auth-subtitle">
+            Гермес уже готов к новым доставкам.
         </p>
 
         <form asp-controller="Account"
               asp-action="Login"
               method="post">
 
-            <div class="mb-3">
-                <label class="form-label">
-                    Электронная почта
-                </label>
+            <div asp-validation-summary="ModelOnly"
+                 class="hermes-validation"></div>
 
-                <input type="email"
-                       name="email"
-                       class="form-control"
-                       placeholder="example@mail.com"
-                       required />
-            </div>
+            <label asp-for="Email"></label>
+            <input asp-for="Email"
+                   type="email"
+                   placeholder="example@mail.com"
+                   autocomplete="email" />
 
-            <div class="mb-4">
-                <label class="form-label">
-                    Пароль
-                </label>
+            <span asp-validation-for="Email"
+                  class="hermes-validation"></span>
 
-                <input type="password"
-                       name="password"
-                       class="form-control"
-                       placeholder="Твой пароль"
-                       required />
-            </div>
+            <label asp-for="Password"></label>
+            <input asp-for="Password"
+                   placeholder="Ваш пароль"
+                   autocomplete="current-password" />
 
-            <button type="submit" class="auth-button">
-                🪽 Войти в аккаунт
+            <span asp-validation-for="Password"
+                  class="hermes-validation"></span>
+
+            <label class="hermes-remember">
+                <input asp-for="RememberMe" />
+                Запомнить меня
+            </label>
+
+            <button type="submit" class="hermes-auth-button">
+                Войти
             </button>
 
         </form>
 
-        @if (ViewBag.Message != null)
-        {
-            <div class="auth-message">
-                @ViewBag.Message
-            </div>
-        }
+        <a asp-action="ForgotPassword">
+            Забыли пароль?
+        </a>
 
-        <div class="auth-link">
+        <p>
             Ещё нет аккаунта?
-
-            <a asp-controller="Account"
-               asp-action="Register">
-                Зарегистрироваться
-            </a>
-        </div>
-
-        <div class="auth-decoration">
-            ❧ ✿ ❧
-        </div>
+            <a asp-action="Register">Регистрация</a>
+        </p>
 
     </div>
-
-</div>
+</section>

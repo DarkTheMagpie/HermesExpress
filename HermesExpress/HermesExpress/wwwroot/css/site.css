@@ -851,3 +851,672 @@ body {
         right: 5px;
     }
 }
+
+/* =========================
+   HermesExpress — Account
+   ========================= */
+
+.hermes-auth {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 15px;
+}
+
+.hermes-auth-card {
+    width: 100%;
+    max-width: 460px;
+    background: #F8F3E8;
+    color: #211F18;
+    border: 1px solid #84964B;
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 12px 35px rgba(33, 31, 24, 0.15);
+    text-align: center;
+}
+
+.hermes-auth-symbol {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.hermes-auth-card h1 {
+    color: #355C2D;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.hermes-auth-subtitle {
+    color: #38352D;
+    margin-bottom: 25px;
+}
+
+.hermes-auth-card form {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.hermes-auth-card label {
+    color: #355C2D;
+    font-weight: 600;
+    margin-top: 7px;
+}
+
+.hermes-auth-card input:not([type="checkbox"]):not([type="hidden"]) {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #84964B;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #211F18;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.hermes-auth-card input:focus {
+    border-color: #F45A0B;
+    box-shadow: 0 0 0 3px rgba(244, 90, 11, 0.12);
+}
+
+.hermes-auth-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #F45A0B;
+    color: #211F18;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+    .hermes-auth-button:hover {
+        background: #355C2D;
+        color: #FFFFFF;
+    }
+
+.hermes-auth-card a {
+    color: #355C2D;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+    .hermes-auth-card a:hover {
+        color: #F45A0B;
+    }
+
+.hermes-validation {
+    color: #B3261E;
+    font-size: 13px;
+}
+
+.hermes-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .hermes-remember input {
+        accent-color: #355C2D;
+    }
+
+.hermes-user {
+    color: #84964B;
+    font-weight: 600;
+}
+
+.hermes-logout-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.hermes-logout-button {
+    background: #355C2D;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+
+    .hermes-logout-button:hover {
+        background: #F45A0B;
+        color: #211F18;
+    }
+
+/* =========================
+   HermesExpress — Catalog
+   ========================= */
+
+.hx-catalog {
+    background: #F4F1E5;
+    padding: 60px 5%;
+    min-height: 75vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #211F18;
+}
+
+.hx-heading {
+    margin-bottom: 40px;
+}
+
+.hx-eyebrow {
+    color: #84964B;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hx-heading h1 {
+    color: #355C2D;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: bold;
+    margin: 18px 0 12px;
+}
+
+.hx-heading p {
+    color: #756F5D;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.hx-card {
+    display: block;
+    background: #F8F3E8;
+    border: 1px solid #D9D2BD;
+    border-radius: 24px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #211F18;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .hx-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(53, 92, 45, 0.12);
+        color: #211F18;
+    }
+
+.hx-card-picture {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 85px;
+}
+
+.hx-food-picture {
+    background: #E7E8D5;
+}
+
+.hx-card-content {
+    padding: 26px;
+}
+
+    .hx-card-content h2 {
+        color: #355C2D;
+        font-size: 26px;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+
+    .hx-card-content p {
+        color: #756F5D;
+        line-height: 1.6;
+    }
+
+.hx-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #D9D2BD;
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+    .hx-card-bottom strong {
+        color: #D95009;
+        font-size: 20px;
+    }
+
+    .hx-card-bottom span {
+        color: #756F5D;
+        font-size: 14px;
+    }
+
+.hx-button {
+    display: inline-block;
+    background: #F45A0B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 24px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+    .hx-button:hover {
+        background: #355C2D;
+        color: #FFFFFF;
+    }
+
+.hx-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px;
+    margin-bottom: 40px;
+    padding: 24px;
+    border-radius: 18px;
+    background: #E7E8D5;
+}
+
+    .hx-filters label {
+        display: block;
+        color: #355C2D;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+
+    .hx-filters select {
+        width: 220px;
+        max-width: 100%;
+        padding: 12px;
+        background: #F8F3E8;
+        border: 1px solid #84964B;
+        border-radius: 10px;
+        color: #211F18;
+    }
+
+.hx-reset,
+.hx-restaurant-link {
+    color: #355C2D;
+    font-weight: bold;
+}
+
+.hx-reset {
+    padding: 14px 8px;
+}
+
+.hx-lucky-message {
+    background: #355C2D;
+    color: #F8F3E8;
+    padding: 22px 28px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    font-size: 20px;
+}
+
+    .hx-lucky-message a {
+        display: inline-block;
+        margin-left: 15px;
+        color: #F8D3A4;
+        font-size: 15px;
+    }
+
+.hx-empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: #355C2D;
+}
+
+.hx-clickable {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+    .hx-clickable:hover {
+        color: inherit;
+        text-decoration: none;
+        transform: translateY(-5px);
+    }
+
+    .hx-clickable:focus-visible {
+        outline: 3px solid #F45A0B;
+        outline-offset: 4px;
+    }
+
+@media (max-width: 1000px) {
+    .hx-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hx-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hx-catalog {
+        padding: 35px 20px;
+    }
+
+    .hx-card-picture {
+        height: 180px;
+    }
+}
+
+/* =========================
+   Кликабельные карточки
+   ========================= */
+
+.home-page .category-card,
+.home-page .restaurant-card {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+    .home-page .category-card:hover,
+    .home-page .restaurant-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 25px rgba(53, 92, 45, 0.15);
+        border-color: #84964B;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .home-page .category-card:focus-visible,
+    .home-page .restaurant-card:focus-visible {
+        outline: 3px solid #F45A0B;
+        outline-offset: 4px;
+    }
+
+/* Кнопка случайного ресторана */
+
+.home-page .promo-button {
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+    .home-page .promo-button:hover {
+        transform: translateY(-3px);
+        background-color: #FF782F;
+        box-shadow: 0 8px 20px rgba(244, 90, 11, 0.25);
+    }
+
+    .home-page .promo-button:active {
+        transform: scale(0.97);
+    }
+
+/* =========================
+   HERMES EXPRESS — CART
+   ========================= */
+
+.hx-add-form {
+    display: block;
+    margin-top: 20px;
+}
+
+    .hx-add-form .hx-button {
+        width: 100%;
+    }
+
+.hx-cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 30px;
+}
+
+.hx-cart-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #FCFAF2;
+    border: 1px solid #D9D2BD;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 16px;
+}
+
+.hx-cart-icon {
+    background: #E7E8D5;
+    border-radius: 15px;
+    padding: 18px;
+    font-size: 35px;
+}
+
+.hx-cart-info {
+    flex: 1;
+}
+
+    .hx-cart-info h3 {
+        color: #355C2D;
+        font-size: 21px;
+    }
+
+    .hx-cart-info p {
+        color: #756F5D;
+        margin: 0;
+    }
+
+.hx-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .hx-quantity form {
+        margin: 0;
+    }
+
+    .hx-quantity button {
+        border: none;
+        background: #E7E8D5;
+        color: #355C2D;
+        border-radius: 8px;
+        width: 34px;
+        height: 34px;
+        font-weight: bold;
+    }
+
+        .hx-quantity button:hover {
+            background: #84964B;
+            color: white;
+        }
+
+.hx-remove {
+    border: none;
+    background: transparent;
+    color: #A54A36;
+    font-size: 20px;
+}
+
+.hx-summary {
+    background: #E7E8D5;
+    border-radius: 22px;
+    padding: 28px;
+    color: #355C2D;
+}
+
+.hx-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.hx-summary .hx-button {
+    display: block;
+    text-align: center;
+}
+
+.hx-summary p {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   CHECKOUT
+   ========================= */
+
+.hx-checkout {
+    max-width: 750px;
+    background: #FCFAF2;
+    border: 1px solid #D9D2BD;
+    border-radius: 24px;
+    padding: 40px;
+    margin: 0 auto;
+}
+
+    .hx-checkout label {
+        display: block;
+        color: #355C2D;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .hx-checkout input {
+        display: block;
+        width: 100%;
+        border: 1px solid #84964B;
+        background: #F8F3E8;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    .hx-checkout h3 {
+        color: #355C2D;
+        margin-top: 30px;
+    }
+
+    .hx-checkout h2 {
+        color: #355C2D;
+        margin-bottom: 25px;
+    }
+
+
+/* =========================
+   ORDERS
+   ========================= */
+
+.hx-order-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.hx-order-card {
+    background: #FCFAF2;
+    border: 1px solid #D9D2BD;
+    border-radius: 20px;
+    padding: 28px;
+}
+
+    .hx-order-card h2 {
+        color: #355C2D;
+        font-size: 26px;
+    }
+
+    .hx-order-card h3 {
+        color: #F45A0B;
+        font-size: 24px;
+        margin-top: 20px;
+    }
+
+    .hx-order-card p {
+        color: #756F5D;
+    }
+
+.hx-order-status {
+    display: inline-block;
+    background: #E7E8D5;
+    color: #355C2D;
+    font-weight: bold;
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin: 12px 0;
+}
+
+
+/* =========================
+   ADMIN PANEL
+   ========================= */
+
+.hx-admin-link {
+    color: #F5B66B !important;
+}
+
+.hx-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+    .hx-admin-stats > div {
+        background: #E7E8D5;
+        border-radius: 18px;
+        padding: 24px;
+    }
+
+    .hx-admin-stats span {
+        color: #756F5D;
+    }
+
+    .hx-admin-stats h2 {
+        color: #355C2D;
+        margin-top: 12px;
+        font-weight: bold;
+    }
+
+.hx-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+    .hx-admin-actions form {
+        margin: 0;
+    }
+
+@media (max-width: 900px) {
+
+    .hx-cart-layout,
+    .hx-order-list {
+        grid-template-columns: 1fr;
+    }
+
+    .hx-admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+
+    .hx-admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hx-checkout {
+        padding: 20px;
+    }
+}

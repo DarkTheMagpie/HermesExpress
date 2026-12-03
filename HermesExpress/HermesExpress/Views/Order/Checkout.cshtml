@@ -1,0 +1,57 @@
+﻿@model HermesExpress.ViewModels.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Оформление заказа";
+}
+
+<section class="hx-catalog">
+
+    <div class="hx-heading">
+        <span class="hx-eyebrow">ALMOST THERE</span>
+        <h1>Ещё немного — и счастье у двери!</h1>
+    </div>
+
+    <div class="hx-checkout">
+
+        <form asp-action="Checkout" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <label asp-for="DeliveryAddress"></label>
+
+            <input asp-for="DeliveryAddress"
+                   placeholder="Город, улица, дом, квартира" />
+
+            <span asp-validation-for="DeliveryAddress"
+                  class="text-danger"></span>
+
+            <h3>Способ оплаты</h3>
+
+            <p>💵 Наличными при получении</p>
+
+            <hr />
+
+            <h2>
+                Итого: @(((decimal)ViewBag.Total).ToString("N0")) ₸
+            </h2>
+
+            <button class="hx-button" type="submit">
+                🪽 Подтвердить заказ
+            </button>
+
+            <a asp-controller="Cart"
+               asp-action="Index"
+               class="hx-reset">
+                Вернуться в корзину
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

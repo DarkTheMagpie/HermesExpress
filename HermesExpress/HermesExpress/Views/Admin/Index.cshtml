@@ -1,0 +1,115 @@
+﻿@using HermesExpress.Enums
+@model List<HermesExpress.Models.Order>
+@inject HermesExpress.Services.OrderStatusService StatusService
+
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<section class="hx-catalog">
+
+    <div class="hx-heading">
+        <span class="hx-eyebrow">THE OLYMPUS CONTROL CENTER</span>
+        <h1>Панель администратора 👑</h1>
+        <p>Управление заказами HermesExpress.</p>
+    </div>
+
+    <div class="hx-admin-stats">
+
+        <div>
+            <span>Всего заказов</span>
+            <h2>@Model.Count</h2>
+        </div>
+
+        <div>
+            <span>Новые заказы</span>
+            <h2>
+                @Model.Count(o => o.Status == OrderStatus.Pending)
+            </h2>
+        </div>
+
+        <div>
+            <span>Доставлено</span>
+            <h2>
+                @Model.Count(o => o.Status == OrderStatus.Delivered)
+            </h2>
+        </div>
+
+        <div>
+            <span>Выручка</span>
+            <h2>
+                @Model.Where(o => o.Status == OrderStatus.Delivered)
+                .Sum(o => o.TotalPrice).ToString("N0") ₸
+            </h2>
+        </div>
+
+    </div>
+
+    @if (TempData["AdminMessage"] != null)
+    {
+        <div class="hx-lucky-message">
+            @TempData["AdminMessage"]
+        </div>
+    }
+
+    <div class="hx-order-list">
+
+        @foreach (var order in Model)
+        {
+            <article class="hx-order-card">
+
+                <h2>Заказ №@order.Id</h2>
+
+                <p>Покупатель №@order.UserId</p>
+
+                <p>📍 @order.DeliveryAddress</p>
+
+                <p>
+                    @order.OrderDate.ToLocalTime()
+                    .ToString("dd.MM.yyyy HH:mm")
+                </p>
+
+                <h3>@order.TotalPrice.ToString("N0") ₸</h3>
+
+                <div class="hx-order-status">
+                    @StatusService.GetStatusName(order.Status)
+                </div>
+
+                <div class="hx-admin-actions">
+
+                    @foreach (OrderStatus status in
+                        Enum.GetValues<OrderStatus>())
+                    {
+                        if (StatusService.CanChangeStatus(
+                            order.Status, status))
+                        {
+                            <form asp-action="ChangeStatus"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="orderId"
+                                       value="@order.Id" />
+
+                                <input type="hidden"
+                                       name="status"
+                                       value="@status" />
+
+                                <button type="submit"
+                                        class="hx-button">
+
+                                    @StatusService.GetStatusName(status)
+
+                                </button>
+
+                            </form>
+                        }
+                    }
+
+                </div>
+
+            </article>
+        }
+
+    </div>
+
+</section>
